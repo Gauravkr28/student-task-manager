@@ -42,9 +42,6 @@ public class StudentService  {
     public List<StudentResponseDTO> getAllStudents(Long studentId) {
         List<Student> students;
         if(studentId!=null){
-            Student student = studentRepository.findById(studentId)
-                    .orElseThrow(() -> new RuntimeException(
-                            "Student not found with id: " + studentId));
             students = studentRepository.findByStudentId(studentId);
 
         }

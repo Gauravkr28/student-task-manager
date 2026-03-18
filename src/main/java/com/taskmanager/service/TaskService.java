@@ -4,6 +4,8 @@ import com.taskmanager.dto.TaskRequestDTO;
 import com.taskmanager.dto.TaskResponseDTO;
 import com.taskmanager.entity.Student;
 import com.taskmanager.entity.TaskStatus;
+import com.taskmanager.exception.StudentNotFoundException;
+import com.taskmanager.exception.TaskNotFoundException;
 import com.taskmanager.mapper.StudentMapper;
 import com.taskmanager.mapper.TaskMapper;
 import com.taskmanager.repository.StudentRepository;
@@ -32,7 +34,7 @@ public class TaskService {
     }
     public TaskResponseDTO createTask(TaskRequestDTO dto){
         Student student = studentRepository.findById(dto.getStudentId())
-                .orElseThrow(() -> new RuntimeException("Student not found with id: " + dto.getStudentId()));
+                .orElseThrow(() -> new StudentNotFoundException("Student not found with id: " + dto.getStudentId()));
         Task task = new Task();
         task.setTitle(dto.getTitle());
         task.setDescription(dto.getDescription());
@@ -51,9 +53,9 @@ public class TaskService {
     }
     public TaskResponseDTO getTaskByTaskId(Long id){
         Task task = taskRepository.findByTaskId(id)
-                .orElseThrow(()-> new RuntimeException("Task not found")); //
+                .orElseThrow(() -> new TaskNotFoundException("Task not found with id: " + id));
         Student student = studentRepository.findById(task.getStudentId())
-                .orElseThrow(()-> new RuntimeException("Student not found")); //
+                .orElseThrow(() -> new StudentNotFoundException("Student not found with id: " + task.getStudentId()));
 
         return taskMapper.toDTO(task, student);
     }
@@ -99,7 +101,7 @@ public TaskResponseDTO getTask(Task task) {     // TODO : Why does it even exist
 
     public TaskResponseDTO updateTask(Long id, TaskRequestDTO dto) {
         Task task = taskRepository.findByTaskId(id)
-                .orElseThrow(() -> new RuntimeException("Task not found !!"));
+                .orElseThrow(() -> new TaskNotFoundException("Task not found with id: " + id));
 
         task.setTitle(dto.getTitle());
         task.setDescription(dto.getDescription());
@@ -115,14 +117,14 @@ public TaskResponseDTO getTask(Task task) {     // TODO : Why does it even exist
 
     public String deleteTask(Long id) {
         Task task = taskRepository.findByTaskId(id)
-                .orElseThrow(()-> new RuntimeException("Task not found !!"));
+                .orElseThrow(() -> new TaskNotFoundException("Task not found with id: " + id));
         taskRepository.delete(task);
         return "Task " + id + "deleted Successfully";
     }
 
     public TaskResponseDTO updateTaskPatch(Long id, TaskRequestDTO dto) {
         Task task = taskRepository.findByTaskId(id)
-                .orElseThrow(() -> new RuntimeException("Task not found !!"));
+                .orElseThrow(() -> new TaskNotFoundException("Task not found with id: " + id));
 
         // Only update fields if they are provided (non-null)
         if (dto.getTitle() != null) {

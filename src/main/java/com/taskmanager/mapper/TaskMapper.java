@@ -19,8 +19,10 @@ public class TaskMapper {
         dto.setDueDate(task.getDueDate());
         dto.setStudentId(task.getStudentId());
         dto.setStatus(task.getStatus());
-        dto.setStudentName(student.getStudentName());
-        dto.setStudentEmailId(student.getStudentEmailId());
+        if (student != null) {
+            dto.setStudentName(student.getStudentName());
+            dto.setStudentEmailId(student.getStudentEmailId());
+        }
         return dto;
     }
 

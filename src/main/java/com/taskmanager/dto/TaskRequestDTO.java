@@ -1,6 +1,7 @@
 package com.taskmanager.dto;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
 import java.time.LocalDate;
@@ -14,7 +15,7 @@ public class TaskRequestDTO {
     @NotBlank(message = "Description cannot be empty")
     private String description;
 
-    @NotBlank(message = "Due Date cant be empty")
+    @NotNull(message = "Due date cannot be empty")
     private LocalDate dueDate;
     private Long studentId;
 }
