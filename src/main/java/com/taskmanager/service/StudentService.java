@@ -8,6 +8,7 @@ import com.taskmanager.repository.StudentRepository;
 import com.taskmanager.entity.Student;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import com.taskmanager.mapper.StudentMapper;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -17,11 +18,12 @@ import java.util.Random;
 public class StudentService  {
       //@Autowired
     private  final StudentRepository studentRepository ;
-    private final StudentMapper studentMapper= new StudentMapper();
+    private final StudentMapper studentMapper ; //= new StudentMapper();
 
-    public StudentService(StudentRepository studentRepository) {
+    public StudentService(StudentRepository studentRepository , StudentMapper studentMapper){
         this.studentRepository = studentRepository;
         //this.studentMapper = studentMapper;
+        this.studentMapper = studentMapper;
     }
 
     public StudentResponseDTO createStudent(StudentRequestDTO dto){

@@ -3,7 +3,9 @@ package com.taskmanager.mapper;
 import com.taskmanager.dto.StudentRequestDTO;
 import com.taskmanager.dto.StudentResponseDTO;
 import com.taskmanager.entity.Student;
+import org.springframework.stereotype.Component;
 
+@Component
 public class StudentMapper {
 
     public StudentResponseDTO toDTO(Student student) {
